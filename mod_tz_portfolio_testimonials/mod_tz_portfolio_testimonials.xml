@@ -33,7 +33,7 @@
                     <option value="oldest">JGLOBAL_OLDEST_FIRST</option>
                     <option value="random">JGLOBAL_RANDOM_ORDER</option>
                 </field>
-                <field type="list" name="style" default="carousel" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_LABEL">
+                <field type="list" name="display_style" default="carousel" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_LABEL">
                     <option value="grid">MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_GRID</option>
                     <option value="carousel">MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_CAROUSEL</option>
                 </field>

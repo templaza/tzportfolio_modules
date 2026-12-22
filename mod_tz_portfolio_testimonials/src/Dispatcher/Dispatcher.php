@@ -67,7 +67,7 @@ class Dispatcher extends AbstractModuleDispatcher
         }
 
         $data['html'] = TestimonialsHelper::render($items, [
-            'style'   => (string) $params->get('style', 'carousel'),
+            'style'   => (string) $params->get('display_style', 'carousel'),
             'columns' => (int) $params->get('columns', 3),
             'rating'  => (int) $params->get('show_rating', 1),
         ]);
