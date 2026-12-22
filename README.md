@@ -10,6 +10,7 @@ Each folder is one module: zip the folder and install it with **System → Insta
 | `mod_tz_portfolio_flex_grid` | Image gallery: grid (styles 1–5), vertical or horizontal masonry, with filter and lightbox. | `mod_tz_flex_grid` |
 | `mod_tz_portfolio_infinite_carousel` | Rows of articles that fade in turn, with lightbox. | `mod_tz_infinite_carousel` |
 | `mod_tz_portfolio_single_article` | One article, rendered with the Layout Builder of a TZ Portfolio layout. | `mod_tz_portfolio_plus_single_article` |
+| `mod_tz_portfolio_testimonials` | Testimonials of the add-on Testimonials (needed), as a grid or carousel, with a link to the project. | |
 
 ## Notes
 

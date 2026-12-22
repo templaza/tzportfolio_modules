@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_tz_portfolio_testimonials</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>MOD_TZ_PORTFOLIO_TESTIMONIALS_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Module\Testimonials</namespace>
+    <files>
+        <folder module="mod_tz_portfolio_testimonials">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_tz_portfolio_testimonials.ini</language>
+        <language tag="en-GB">en-GB/mod_tz_portfolio_testimonials.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field type="list" name="source" default="all" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_SOURCE_LABEL">
+                    <option value="all">MOD_TZ_PORTFOLIO_TESTIMONIALS_SOURCE_ALL</option>
+                    <option value="featured">MOD_TZ_PORTFOLIO_TESTIMONIALS_SOURCE_FEATURED</option>
+                </field>
+                <field type="number" name="limit" default="6" min="0" filter="integer" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_LIMIT_LABEL" description="MOD_TZ_PORTFOLIO_TESTIMONIALS_LIMIT_DESC"/>
+                <field type="list" name="order" default="ordering" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_ORDER_LABEL">
+                    <option value="ordering">JFIELD_ORDERING_LABEL</option>
+                    <option value="newest">JGLOBAL_MOST_RECENT_FIRST</option>
+                    <option value="oldest">JGLOBAL_OLDEST_FIRST</option>
+                    <option value="random">JGLOBAL_RANDOM_ORDER</option>
+                </field>
+                <field type="list" name="display_style" default="carousel" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_LABEL">
+                    <option value="grid">MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_GRID</option>
+                    <option value="carousel">MOD_TZ_PORTFOLIO_TESTIMONIALS_STYLE_CAROUSEL</option>
+                </field>
+                <field type="list" name="columns" default="3" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_COLUMNS_LABEL" description="MOD_TZ_PORTFOLIO_TESTIMONIALS_COLUMNS_DESC">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </field>
+                <field type="radio" name="show_rating" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_SHOW_RATING_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_project" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_TESTIMONIALS_SHOW_PROJECT_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+            </fieldset>
+            <fieldset name="advanced">
+                <field type="modulelayout" name="layout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout"/>
+                <field type="textarea" name="moduleclass_sfx" rows="3" validate="CssIdentifier" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
