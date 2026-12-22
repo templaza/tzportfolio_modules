@@ -1,0 +1,256 @@
+/* TZ Portfolio - Project Map module. Override the --tz-map-* variables to change the look. */
+:where(.tz-map) {
+    --tz-map-accent: var(--bs-primary, #2250ad);
+    --tz-map-on-accent: #fff;
+    --tz-map-text: #0f172a;
+    --tz-map-muted: #5b6678;
+    --tz-map-border: #dfe4ec;
+    --tz-map-surface: #fff;
+    --tz-map-radius: 14px;
+}
+
+.tz-map__filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tz-map__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 16px;
+    border: 1px solid var(--tz-map-border);
+    border-radius: 999px;
+    background: var(--tz-map-surface);
+    color: var(--tz-map-text);
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s, color .15s;
+}
+
+.tz-map__chip:hover {
+    border-color: var(--tz-map-accent);
+}
+
+.tz-map__chip[aria-pressed="true"] {
+    border-color: var(--tz-map-accent);
+    background: var(--tz-map-accent);
+    color: var(--tz-map-on-accent);
+}
+
+.tz-map__count {
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+    opacity: .75;
+}
+
+.tz-map__chip:focus-visible,
+.tz-map__load:focus-visible,
+.tz-map__list summary:focus-visible,
+.tz-map__pin:focus-visible,
+.tz-map__card:focus-visible {
+    outline: 3px solid var(--tz-map-accent);
+    outline-offset: 2px;
+}
+
+/* z-index 0 keeps the layers of the map under menus and dialogs of the template */
+.tz-map__frame {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    border: 1px solid var(--tz-map-border);
+    border-radius: var(--tz-map-radius);
+    background: #e8ebf0;
+}
+
+.tz-map__canvas {
+    height: min(var(--tz-map-height, 480px), 80vh);
+    background: transparent;
+    font: inherit;
+}
+
+.tz-map__canvas img {
+    max-width: none;
+}
+
+.tz-map__frame--gray .leaflet-tile-pane {
+    filter: grayscale(1) contrast(.95);
+}
+
+.tz-map__frame--dark {
+    background: #1b1f27;
+}
+
+.tz-map__frame--dark .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.4);
+}
+
+.tz-map__ask:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    background: #f4f6fa;
+    color: var(--tz-map-text);
+    text-align: center;
+}
+
+.tz-map__ask p {
+    max-width: 46ch;
+    margin: 0;
+}
+
+.tz-map__load {
+    min-height: 44px;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--tz-map-accent);
+    color: var(--tz-map-on-accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tz-map__pin svg {
+    display: block;
+    filter: drop-shadow(0 2px 3px rgb(15 23 42 / .35));
+}
+
+.tz-map__pin path {
+    fill: var(--tz-map-accent);
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+.tz-map__pin circle {
+    fill: #fff;
+}
+
+.tz-map__cluster {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--tz-map-accent);
+    box-shadow: 0 2px 8px rgb(15 23 42 / .35);
+    color: var(--tz-map-on-accent);
+    font-size: .9375rem;
+    font-weight: 700;
+}
+
+.tz-map__popup .leaflet-popup-content-wrapper {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 12px;
+    background: var(--tz-map-surface);
+}
+
+.tz-map__popup .leaflet-popup-content {
+    margin: 0;
+    font: inherit;
+    line-height: 1.4;
+}
+
+.tz-map__popup .leaflet-popup-tip {
+    background: var(--tz-map-surface);
+}
+
+.tz-map__popup.leaflet-popup a.leaflet-popup-close-button {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / .92);
+    color: #0f172a;
+    font-size: 18px;
+    line-height: 27px;
+    text-decoration: none;
+}
+
+.tz-map .tz-map__card,
+.tz-map .tz-map__card:hover {
+    display: block;
+    color: var(--tz-map-text);
+    text-decoration: none;
+}
+
+.tz-map .tz-map__card:focus-visible {
+    outline-offset: -3px;
+}
+
+.tz-map .tz-map__card-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.tz-map__card-body {
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px 16px;
+}
+
+/* Without an image the close button would cover the text */
+.tz-map__card-body:first-child {
+    padding-right: 44px;
+}
+
+.tz-map__card-category {
+    color: var(--tz-map-accent);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.tz-map__card-title {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.tz-map__card-address {
+    color: var(--tz-map-muted);
+    font-size: .8125rem;
+}
+
+.tz-map__list {
+    margin-top: 12px;
+}
+
+.tz-map__list summary {
+    width: fit-content;
+    padding: 6px 0;
+    font-size: .9375rem;
+    cursor: pointer;
+}
+
+.tz-map__list ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px 24px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tz-map__list li span {
+    display: block;
+    color: var(--tz-map-muted);
+    font-size: .875rem;
+}
