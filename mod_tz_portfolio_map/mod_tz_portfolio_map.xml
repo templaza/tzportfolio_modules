@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_tz_portfolio_map</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>MOD_TZ_PORTFOLIO_MAP_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Module\Map</namespace>
+    <files>
+        <folder module="mod_tz_portfolio_map">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <media destination="mod_tz_portfolio_map" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>vendor</folder>
+    </media>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_tz_portfolio_map.ini</language>
+        <language tag="en-GB">en-GB/mod_tz_portfolio_map.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+                <field type="sql" name="field" default="" label="MOD_TZ_PORTFOLIO_MAP_FIELD_LABEL" description="MOD_TZ_PORTFOLIO_MAP_FIELD_DESC"
+                       query="SELECT id AS value, title AS text FROM #__tz_portfolio_fields WHERE type = 'location' ORDER BY title"
+                       key_field="value" value_field="text">
+                    <option value="">MOD_TZ_PORTFOLIO_MAP_FIELD_ALL</option>
+                </field>
+                <field type="tzcategory" name="catid" multiple="true" hint="JOPTION_ALL_CATEGORIES" label="JCATEGORY"/>
+                <field type="list" name="featured" default="1" label="JFEATURED">
+                    <option value="1">JALL</option>
+                    <option value="2">MOD_TZ_PORTFOLIO_MAP_FEATURED_ONLY</option>
+                    <option value="0">MOD_TZ_PORTFOLIO_MAP_FEATURED_HIDE</option>
+                </field>
+                <field type="number" name="limit" default="0" min="0" filter="integer" label="MOD_TZ_PORTFOLIO_MAP_LIMIT_LABEL" description="MOD_TZ_PORTFOLIO_MAP_LIMIT_DESC"/>
+                <field type="radio" name="show_filter" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_SHOW_FILTER_LABEL" description="MOD_TZ_PORTFOLIO_MAP_SHOW_FILTER_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="show_list" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_SHOW_LIST_LABEL" description="MOD_TZ_PORTFOLIO_MAP_SHOW_LIST_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="show_image" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_SHOW_IMAGE_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="show_category" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_SHOW_CATEGORY_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="show_address" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_SHOW_ADDRESS_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="map" label="MOD_TZ_PORTFOLIO_MAP_FIELDSET_MAP">
+                <field type="number" name="height" default="480" min="200" max="1200" filter="integer" label="MOD_TZ_PORTFOLIO_MAP_HEIGHT_LABEL" description="MOD_TZ_PORTFOLIO_MAP_HEIGHT_DESC"/>
+                <field type="number" name="max_zoom" default="14" min="2" max="18" filter="integer" label="MOD_TZ_PORTFOLIO_MAP_MAX_ZOOM_LABEL" description="MOD_TZ_PORTFOLIO_MAP_MAX_ZOOM_DESC"/>
+                <field type="list" name="tone" default="normal" label="MOD_TZ_PORTFOLIO_MAP_TONE_LABEL">
+                    <option value="normal">MOD_TZ_PORTFOLIO_MAP_TONE_NORMAL</option>
+                    <option value="gray">MOD_TZ_PORTFOLIO_MAP_TONE_GRAY</option>
+                    <option value="dark">MOD_TZ_PORTFOLIO_MAP_TONE_DARK</option>
+                </field>
+                <field type="radio" name="cluster" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_CLUSTER_LABEL" description="MOD_TZ_PORTFOLIO_MAP_CLUSTER_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="wheel" default="0" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_WHEEL_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="ask" default="0" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_MAP_ASK_LABEL" description="MOD_TZ_PORTFOLIO_MAP_ASK_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="list" name="tiles" default="osm" label="MOD_TZ_PORTFOLIO_MAP_TILES_LABEL">
+                    <option value="osm">MOD_TZ_PORTFOLIO_MAP_TILES_OSM</option>
+                    <option value="custom">MOD_TZ_PORTFOLIO_MAP_TILES_CUSTOM</option>
+                </field>
+                <field type="text" name="tiles_url" label="MOD_TZ_PORTFOLIO_MAP_TILES_URL_LABEL" description="MOD_TZ_PORTFOLIO_MAP_TILES_URL_DESC" showon="tiles:custom"/>
+                <field type="text" name="tiles_credit" filter="safehtml" label="MOD_TZ_PORTFOLIO_MAP_TILES_CREDIT_LABEL" description="MOD_TZ_PORTFOLIO_MAP_TILES_CREDIT_DESC" showon="tiles:custom"/>
+            </fieldset>
+            <fieldset name="advanced">
+                <field type="modulelayout" name="layout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout"/>
+                <field type="textarea" name="moduleclass_sfx" rows="3" validate="CssIdentifier" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
